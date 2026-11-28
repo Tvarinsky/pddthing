@@ -149,7 +149,6 @@
           {
             "id": "not_here",
             "title": "Не здесь",
-            "subtitle": "едем дальше",
             "symbol": "xmark.circle",
             "tint": "#ff7a7a",
             "text": "Не здесь. Едем дальше."
@@ -157,7 +156,6 @@
           {
             "id": "uturn_here",
             "title": "Вот здесь",
-            "subtitle": "разворот",
             "symbol": "checkmark.circle",
             "tint": "#5fd68f",
             "text": "Вот здесь. Разворот."
@@ -174,7 +172,6 @@
           {
             "id": "full_left",
             "title": "До упора",
-            "subtitle": "руль влево",
             "symbol": "arrow.counterclockwise",
             "text": "Руль влево до упора."
           },
@@ -187,7 +184,6 @@
           {
             "id": "full_right",
             "title": "До упора",
-            "subtitle": "руль вправо",
             "symbol": "arrow.clockwise",
             "text": "Руль вправо до упора."
           }

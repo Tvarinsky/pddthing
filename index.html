@@ -13,44 +13,74 @@
 <title>pddthing</title>
 <style>
 /* The same look as the iPhone app (ContentView.swift): graphite panels, one calm colour per
-   category in its heading, icons and a light wash; the only solid colour is СТОЙ!. */
+   category in its heading, icons and a light wash; the only solid colour is СТОЙ!.
+   One grid of sizes: 12 px sides, 6 px under a heading, 14 px between sections, radius 16. */
 html, body { margin: 0; height: 100%; background: #0b0b0d; overscroll-behavior: none; }
 body { font-family: -apple-system, system-ui, sans-serif; -webkit-user-select: none; user-select: none;
        -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #screen { box-sizing: border-box; height: 100dvh; display: grid; row-gap: 6px; grid-template-columns: minmax(0, 1fr);
-          padding: calc(env(safe-area-inset-top) + 4px) 12px calc(env(safe-area-inset-bottom) + 4px); }
-h2 { margin: 8px 0 0; padding-left: 6px; font: 700 12px/14px -apple-system, system-ui, sans-serif;
-     letter-spacing: .7px; text-transform: uppercase; }
+          padding: calc(env(safe-area-inset-top) + 6px) 12px max(env(safe-area-inset-bottom), 10px); }
+h2 { margin: 8px 0 0; padding-left: 4px; font: 700 12px/14px -apple-system, system-ui, sans-serif;
+     letter-spacing: .6px; text-transform: uppercase; }
 h2:first-child { margin-top: 0; }
-.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; border-radius: 18px; overflow: hidden; min-height: 0;
-         background: color-mix(in srgb, var(--c) 12%, #2b2b31); }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; border-radius: 16px; overflow: hidden;
+         min-height: 0; background: color-mix(in srgb, var(--c) 12%, #2b2b31); }
 .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; min-height: 0; }
 button { appearance: none; border: 0; margin: 0; padding: 0; font: inherit; color: inherit;
          touch-action: manipulation; cursor: pointer; }
-.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-        padding: 0 2px; min-width: 0; color: #f2f2f5; transition: background .12s;
+.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+        padding: 0 4px; min-width: 0; color: #f2f2f5; font-size: 15px; font-weight: 600; line-height: 18px;
+        letter-spacing: -.2px; white-space: nowrap; transition: background .12s;
         background: color-mix(in srgb, var(--c) 7%, #1b1b20); }
-.cell svg { width: 21px; height: 21px; flex: none; fill: none; stroke: var(--c); stroke-width: 2;
+.cell svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--c); stroke-width: 1.9;
             stroke-linecap: round; stroke-linejoin: round; }
-.cell b { font-weight: 600; font-size: 15px; line-height: 1.1; letter-spacing: -.2px; white-space: nowrap; }
-.cell small { display: block; margin-top: 2px; font-weight: 500; font-size: 11.5px; color: #8e8e96; white-space: nowrap; }
-.cell.sub { gap: 3px; }
-.cell.sub svg { width: 17px; height: 17px; }
+.cell svg text { fill: var(--c); stroke: none; font: 700 10px -apple-system, system-ui, sans-serif; }
 .cell:active { filter: brightness(1.3); }
 .cell.on { background: var(--c); color: #111114; }
-.cell svg text { fill: var(--c); stroke: none; font: 700 10px -apple-system, system-ui, sans-serif; }
 .cell.on svg { stroke: #111114; }
 .cell.on svg text { fill: #111114; }
-.cell.on small { color: rgba(17, 17, 20, .7); }
-.stop { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 20px;
+.stop { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 16px;
         background: var(--c); color: #fff; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
 .stop svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .stop:active { filter: brightness(1.15); }
 .stop.on { box-shadow: inset 0 0 0 3px #fff; }
+
+/* Opened from a link in Safari: how to put it on the home screen. */
+#install { position: fixed; inset: 0; display: flex; align-items: flex-end; background: rgba(0, 0, 0, .6); }
+#install[hidden] { display: none; }
+#install .sheet { box-sizing: border-box; width: 100%; margin: 0 8px max(env(safe-area-inset-bottom), 8px);
+                  padding: 22px 20px 16px; border-radius: 24px; background: #1c1c21; color: #f2f2f5;
+                  box-shadow: 0 -8px 40px rgba(0, 0, 0, .5); }
+#install h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+#install p { margin: 0 0 16px; font-size: 14px; line-height: 1.4; color: #a1a1aa; }
+#install ol { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 12px; }
+#install li { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.3; }
+#install li > span:first-child { flex: none; display: grid; place-items: center; width: 28px; height: 28px;
+                                 border-radius: 50%; background: #2c2c33; font-size: 14px; font-weight: 700; }
+#install svg { width: 18px; height: 18px; vertical-align: -3px; fill: none; stroke: #6ea8fe; stroke-width: 2;
+               stroke-linecap: round; stroke-linejoin: round; }
+#install b { color: #fff; }
+#install button { width: 100%; height: 50px; border-radius: 14px; background: #6ea8fe; color: #0b0b0d;
+                  font-size: 17px; font-weight: 700; }
 </style>
 </head>
 <body>
 <main id="screen" aria-label="Подсказки"></main>
+
+<div id="install" hidden role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <div class="sheet">
+    <h3 id="install-title">Сделай ярлык на экране</h3>
+    <p>Тогда pddthing откроется как приложение: на весь экран и без интернета.</p>
+    <ol>
+      <li><span>1</span><span>Внизу нажми <b>⋯</b> справа от адреса</span></li>
+      <li><span>2</span><span>Нажми <b>Поделиться</b>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></span></li>
+      <li><span>3</span><span>Выбери <b>На экран «Домой»</b>, затем <b>Добавить</b></span></li>
+    </ol>
+    <button type="button" id="install-ok">Понятно</button>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>

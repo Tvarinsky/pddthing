@@ -113,16 +113,11 @@ function render(sections) {
       for (const command of row) {
         clips[command.id] = decode(`${command.id}.wav`).catch(() => null);
         const b = document.createElement('button');
-        b.className = stop ? 'stop' : `cell${command.subtitle ? ' sub' : ''}`;
+        b.className = stop ? 'stop' : 'cell';
         b.style.setProperty('--c', command.tint || section.tint);
         b.setAttribute('aria-label', command.text);
-        b.innerHTML = icon(command.symbol) + (stop ? '' : `<span><b></b>${command.subtitle ? '<small></small>' : ''}</span>`);
-        if (stop) {
-          b.append(command.title);
-        } else {
-          b.querySelector('b').textContent = command.title;
-          if (command.subtitle) b.querySelector('small').textContent = command.subtitle;
-        }
+        b.innerHTML = icon(command.symbol);
+        b.append(command.title);
         b.addEventListener('click', () => say(command, b));
         line.append(b);
       }
@@ -141,6 +136,16 @@ document.addEventListener('visibilitychange', keepAwake);
 
 fetch('commands.json').then((r) => r.json()).then(({ sections }) => render(sections))
   .catch((e) => { screen.textContent = `Не загрузилось: ${e}`; screen.style.color = '#f2f2f5'; });
+
+// Opened from a link in Safari, not from the home screen: show how to put it there.
+// (iOS has no install prompt of its own; iPadOS reports itself as a Mac with touch.)
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (iOS && !standalone) {
+  const hint = document.getElementById('install');
+  hint.hidden = false;
+  document.getElementById('install-ok').addEventListener('click', () => { hint.hidden = true; });
+}
 
 if ('serviceWorker' in navigator) {
   const updating = !!navigator.serviceWorker.controller;
