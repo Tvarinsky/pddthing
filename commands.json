@@ -1,0 +1,254 @@
+{
+  "sections": [
+    {
+      "title": "Старт",
+      "tint": "#a3adbd",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "prestart",
+            "title": "Чек-лист",
+            "symbol": "checklist",
+            "text": "Ремень. Фары. Поворотник. Зеркало. Ручник."
+          },
+          {
+            "id": "go",
+            "title": "Поехали",
+            "symbol": "play",
+            "text": "Можно. Поехали."
+          },
+          {
+            "id": "jam",
+            "title": "Затор",
+            "symbol": "car.2",
+            "text": "Затор. Жди."
+          },
+          {
+            "id": "stalled",
+            "title": "Заглох",
+            "symbol": "bolt.slash.fill",
+            "text": "Нейтраль. Заводи."
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Знаки и скорость",
+      "tint": "#6ea8fe",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "sign",
+            "title": "Знак",
+            "symbol": "signpost.right",
+            "text": "Смотри знак."
+          },
+          {
+            "id": "stop_sign",
+            "title": "Знак стоп",
+            "symbol": "octagon",
+            "text": "Знак стоп. Стой до линии."
+          },
+          {
+            "id": "solid_line",
+            "title": "Сплошная",
+            "symbol": "road.lanes",
+            "text": "Сплошная. Держи полосу."
+          }
+        ],
+        [
+          {
+            "id": "speed_20",
+            "title": "20 км/ч",
+            "symbol": "20.circle",
+            "text": "20. Держи скорость."
+          },
+          {
+            "id": "speed_40",
+            "title": "40 км/ч",
+            "symbol": "40.circle",
+            "text": "40. Держи скорость."
+          },
+          {
+            "id": "speed",
+            "title": "Скорость",
+            "symbol": "speedometer",
+            "text": "Скорость. Сбавь."
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Уступи",
+      "tint": "#ff8095",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "pedestrian",
+            "title": "Пешеход",
+            "symbol": "figure.walk",
+            "text": "Пешеход. Пропусти."
+          },
+          {
+            "id": "oncoming",
+            "title": "Встречные",
+            "symbol": "arrow.up.arrow.down",
+            "text": "Встречные. Пропусти."
+          },
+          {
+            "id": "give_way",
+            "title": "Уступи",
+            "symbol": "exclamationmark.triangle",
+            "text": "Уступи дорогу."
+          },
+          {
+            "id": "red_light",
+            "title": "Красный",
+            "symbol": "light.beacon.max",
+            "text": "Красный. Стой до линии."
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Поворот",
+      "tint": "#f7b955",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "lane_left",
+            "title": "Левый ряд",
+            "symbol": "arrow.turn.up.left",
+            "text": "Займи левый ряд."
+          },
+          {
+            "id": "signal",
+            "title": "Поворотник",
+            "symbol": "arrow.left.arrow.right",
+            "text": "Поворотник."
+          },
+          {
+            "id": "lane_right",
+            "title": "Правый ряд",
+            "symbol": "arrow.turn.up.right",
+            "text": "Займи правый ряд."
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Где разворот",
+      "tint": "#f7b955",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "not_here",
+            "title": "Не здесь",
+            "subtitle": "едем дальше",
+            "symbol": "xmark.circle",
+            "tint": "#ff7a7a",
+            "text": "Не здесь. Едем дальше."
+          },
+          {
+            "id": "uturn_here",
+            "title": "Вот здесь",
+            "subtitle": "разворот",
+            "symbol": "checkmark.circle",
+            "tint": "#5fd68f",
+            "text": "Вот здесь. Разворот."
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Манёвры",
+      "tint": "#a78bfa",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "full_left",
+            "title": "До упора",
+            "subtitle": "руль влево",
+            "symbol": "arrow.counterclockwise",
+            "text": "Руль влево до упора."
+          },
+          {
+            "id": "fwd_bit",
+            "title": "Чуть вперёд",
+            "symbol": "arrow.up",
+            "text": "Чуть вперёд."
+          },
+          {
+            "id": "full_right",
+            "title": "До упора",
+            "subtitle": "руль вправо",
+            "symbol": "arrow.clockwise",
+            "text": "Руль вправо до упора."
+          }
+        ],
+        [
+          {
+            "id": "left_bit",
+            "title": "Левее",
+            "symbol": "arrow.left",
+            "text": "Чуть левее."
+          },
+          {
+            "id": "wheel_straight",
+            "title": "Руль прямо",
+            "symbol": "steeringwheel",
+            "text": "Руль прямо."
+          },
+          {
+            "id": "right_bit",
+            "title": "Правее",
+            "symbol": "arrow.right",
+            "text": "Чуть правее."
+          }
+        ],
+        [
+          {
+            "id": "look_back",
+            "title": "Смотри назад",
+            "symbol": "arrow.uturn.backward",
+            "text": "Смотри назад."
+          },
+          {
+            "id": "back_bit",
+            "title": "Чуть назад",
+            "symbol": "arrow.down",
+            "text": "Чуть назад."
+          },
+          {
+            "id": "soft_stop",
+            "title": "Плавно стоп",
+            "symbol": "pause.fill",
+            "text": "Плавно, стоп."
+          }
+        ]
+      ]
+    },
+    {
+      "tint": "#e5484d",
+      "style": "stop",
+      "height": 64,
+      "rows": [
+        [
+          {
+            "id": "stop_now",
+            "title": "СТОЙ!",
+            "symbol": "hand.raised.fill",
+            "text": "Стой! Тормоз!",
+            "direction": "резко и очень громко, срочный окрик — опасность, тормозить немедленно"
+          }
+        ]
+      ]
+    }
+  ]
+}

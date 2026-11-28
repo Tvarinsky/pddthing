@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="pddthing">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>pddthing</title>
+<style>
+/* The same look as the iPhone app (ContentView.swift): graphite panels, one calm colour per
+   category in its heading, icons and a light wash; the only solid colour is СТОЙ!. */
+html, body { margin: 0; height: 100%; background: #0b0b0d; overscroll-behavior: none; }
+body { font-family: -apple-system, system-ui, sans-serif; -webkit-user-select: none; user-select: none;
+       -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#screen { box-sizing: border-box; height: 100dvh; display: grid; row-gap: 6px; grid-template-columns: minmax(0, 1fr);
+          padding: calc(env(safe-area-inset-top) + 4px) 12px calc(env(safe-area-inset-bottom) + 4px); }
+h2 { margin: 8px 0 0; padding-left: 6px; font: 700 12px/14px -apple-system, system-ui, sans-serif;
+     letter-spacing: .7px; text-transform: uppercase; }
+h2:first-child { margin-top: 0; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; border-radius: 18px; overflow: hidden; min-height: 0;
+         background: color-mix(in srgb, var(--c) 12%, #2b2b31); }
+.row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; min-height: 0; }
+button { appearance: none; border: 0; margin: 0; padding: 0; font: inherit; color: inherit;
+         touch-action: manipulation; cursor: pointer; }
+.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        padding: 0 2px; min-width: 0; color: #f2f2f5; transition: background .12s;
+        background: color-mix(in srgb, var(--c) 7%, #1b1b20); }
+.cell svg { width: 21px; height: 21px; flex: none; fill: none; stroke: var(--c); stroke-width: 2;
+            stroke-linecap: round; stroke-linejoin: round; }
+.cell b { font-weight: 600; font-size: 15px; line-height: 1.1; letter-spacing: -.2px; white-space: nowrap; }
+.cell small { display: block; margin-top: 2px; font-weight: 500; font-size: 11.5px; color: #8e8e96; white-space: nowrap; }
+.cell.sub { gap: 3px; }
+.cell.sub svg { width: 17px; height: 17px; }
+.cell:active { filter: brightness(1.3); }
+.cell.on { background: var(--c); color: #111114; }
+.cell svg text { fill: var(--c); stroke: none; font: 700 10px -apple-system, system-ui, sans-serif; }
+.cell.on svg { stroke: #111114; }
+.cell.on svg text { fill: #111114; }
+.cell.on small { color: rgba(17, 17, 20, .7); }
+.stop { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 20px;
+        background: var(--c); color: #fff; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
+.stop svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.stop:active { filter: brightness(1.15); }
+.stop.on { box-shadow: inset 0 0 0 3px #fff; }
+</style>
+</head>
+<body>
+<main id="screen" aria-label="Подсказки"></main>
+<script src="app.js"></script>
+</body>
+</html>
